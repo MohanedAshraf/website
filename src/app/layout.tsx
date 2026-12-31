@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Patrick_Hand, Space_Grotesk } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "../styles/globals.css";
 import { ThemeProvider } from "./providers";
 import { SITE_NAME, SITE_URL, pageMetadata } from "@/lib/site";
@@ -62,6 +63,7 @@ export default function RootLayout({
           <RouteTransition>{children}</RouteTransition>
         </ThemeProvider>
         <GlassDistortion />
+        <Analytics />
       </body>
     </html>
   );
