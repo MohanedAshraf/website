@@ -2,11 +2,8 @@
 import { motion } from "framer-motion";
 import GridLayout from "@/components/layout/grid-layout";
 import { gridItems, lgLayout, mdLayout, smLayout } from "@/config/layouts";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTheme } from "next-themes";
-import { useAssetsPreload } from "@/hooks/use-assets-preload";
-
-const PRELOAD_ASSETS = ["/assets/videos/intro.mp4", "/assets/videos/intro_depth.mp4"];
 
 // Hook to detect mobile or low-power devices
 function useIsMobileOrLowPower() {
@@ -40,7 +37,6 @@ function useIsMobileOrLowPower() {
 
 export default function HomeClient() {
   const isMobile = useIsMobileOrLowPower();
-  useAssetsPreload(PRELOAD_ASSETS);
   const { theme } = useTheme();
   
   const delays = useMemo(() => {
@@ -57,13 +53,14 @@ export default function HomeClient() {
   }, []);
 
   return (
-    <main className="w-full h-screen overflow-hidden">
-      <div className="px-10 w-full h-screen overflow-hidden pt-20 relative">
+    <main className="w-full h-[100dvh] overflow-x-hidden overflow-y-auto">
+      {/* The tiles only exist once the page has loaded; this heading is there from the start */}
+      <h1 className="sr-only">Mohaned Metawea, Software Engineer and Product Engineer</h1>
+      <div className="px-5 md:px-10 w-full h-full pt-20 relative">
         {/* Skip background blobs on mobile for better performance */}
         {!isMobile && (
           <div className="pointer-events-none absolute inset-0" aria-hidden>
-            <BackgroundBlob x="-22vw" color="var(--haze-amber)" size="70" />
-            <BackgroundBlob x="22vw" color="var(--haze-teal)" size="62" animate />
+            <LightSpill />
           </div>
         )}
         <GridLayout
@@ -90,7 +87,8 @@ export default function HomeClient() {
             return (
               <div key={item.i}>
                 <motion.div
-                  key={`${item.i}-${theme}`}
+                  // The face switches between photo and sketch by itself, so keep its canvas
+                  key={isIntro ? item.i : `${item.i}-${theme}`}
                   className="h-full w-full"
                   initial={{ opacity: 0, scale: isIntro ? 1 : 0.98 }}
                   animate={{ opacity: 1, scale: 1 }}
@@ -107,21 +105,24 @@ export default function HomeClient() {
   );
 }
 
-function BackgroundBlob({ x, color, size, animate }: { x: string, color: string, size: string, animate?: boolean }) {
-    return (
-        <div className="absolute inset-0 m-auto" style={{ transform: `translateX(${x})` }}>
-            <motion.div
-                className="blur-3xl mix-blend-multiply dark:mix-blend-screen"
-                style={{
-                    width: `${size}vw`,
-                    height: `${size}vh`,
-                    borderRadius: "50%",
-                    background: `radial-gradient(circle, hsl(${color} / 0.35) 0%, transparent ${animate ? '65%' : '60%'})`,
-                }}
-                animate={animate ? { rotate: [0, 2, -2, 0] } : { scale: [0.96, 1.04, 0.96] }}
-                transition={{ duration: animate ? 20 : 14, repeat: Infinity, ease: "easeInOut" }}
-            />
-        </div>
-    )
-}
+// The amber and teal light in the photo, falling onto the tiles below it.
+// It leans with the pointer, like the light on the face does.
+function LightSpill() {
+  const ref = useRef<HTMLDivElement>(null);
 
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const onMove = (e: PointerEvent) => {
+      ref.current?.style.setProperty("--lean", `${(e.clientX / window.innerWidth - 0.5) * 24}vw`);
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
+  }, []);
+
+  return (
+    <div ref={ref} className="light-spill">
+      <div className="light-spill-amber" />
+      <div className="light-spill-teal" />
+    </div>
+  );
+}

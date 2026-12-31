@@ -75,6 +75,9 @@ const config: Config = {
   				'5': 'hsl(var(--chart-5))'
   			}
   		},
+  		fontFamily: {
+  			hand: 'var(--font-sketch)'
+  		},
   		borderRadius: {
   			'5xl': '50px',
   			'6xl': '75px',

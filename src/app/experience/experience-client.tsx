@@ -58,7 +58,7 @@ export default function ExperienceClient() {
     {
       role: "Software Engineer · Full-Stack",
       company: "Orange Business",
-      dates: "Apr 2022 – Feb 2022",
+      dates: "Apr 2022 – Feb 2024",
       description: "",
       skills: ["Node.js", "Vue 2", "Docker", "Kubernetes", "Express"],
       logo: "O",
@@ -71,7 +71,7 @@ export default function ExperienceClient() {
     {
       school: "Georgia Institute of Technology",
       dates: "Spring 2027",
-      degree: "M.S. in Computer Science (Incoming)",
+      degree: "M.S. in Computer Science",
       description: "",
       skills: ["Computer Science", "Computing Systems"],
       logo: "GT",
@@ -121,8 +121,8 @@ export default function ExperienceClient() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-6">
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-amber-500 to-teal-500">
+            <h1 className="sketch-title text-4xl md:text-6xl font-extrabold tracking-tight mb-6">
+              <span className="pencil-mark bg-clip-text text-transparent bg-gradient-to-r from-amber-500 to-teal-500">
                 Journey & Impact
               </span>
             </h1>
@@ -140,11 +140,11 @@ export default function ExperienceClient() {
             {/* Quick Links (Projects & Resume) */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                <motion.a variants={item} href="/experience/projects" className="block group">
-                  <Card variant="glass" className="h-full transition-all duration-300 hover:ring-2 hover:ring-teal-500/20 hover:shadow-xl relative overflow-hidden group">
+                  <Card variant="glass" pencil="teal" className="h-full transition-all duration-300 hover:ring-2 hover:ring-teal-500/20 hover:shadow-xl relative overflow-hidden group">
                       <div className="p-5 flex items-center gap-4 relative z-10 h-full">
                          
                          <div className="flex items-center gap-4 flex-1">
-                            <div className="w-12 h-12 rounded-2xl bg-teal-500/10 flex items-center justify-center text-teal-600 dark:text-teal-400 group-hover:scale-110 transition-transform duration-300 shrink-0">
+                            <div className="sketch-box w-12 h-12 rounded-2xl bg-teal-500/10 flex items-center justify-center text-teal-600 dark:text-teal-400 group-hover:scale-110 transition-transform duration-300 shrink-0">
                                 <FaCode className="w-6 h-6" />
                             </div>
                             <div>
@@ -152,7 +152,7 @@ export default function ExperienceClient() {
                                 <p className="text-sm text-foreground/60 font-medium">View Portfolio</p>
                             </div>
                          </div>
-                         <div className="w-10 h-10 rounded-full border border-foreground/10 flex items-center justify-center text-foreground/40 group-hover:bg-teal-500 group-hover:border-teal-500 group-hover:text-white transition-all duration-300 transform group-hover:translate-x-1 shrink-0 bg-white/5 backdrop-blur-sm">
+                         <div className="sketch-box w-10 h-10 rounded-full border border-foreground/10 flex items-center justify-center text-foreground/40 group-hover:bg-teal-500 group-hover:border-teal-500 group-hover:text-white transition-all duration-300 transform group-hover:translate-x-1 shrink-0 bg-white/5 backdrop-blur-sm">
                             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                             </svg>
@@ -166,7 +166,7 @@ export default function ExperienceClient() {
                       <div className="p-5 flex items-center gap-4 relative z-10 h-full">
                          
                          <div className="flex items-center gap-4 flex-1">
-                            <div className="w-12 h-12 rounded-2xl bg-amber-500/10 flex items-center justify-center text-amber-600 dark:text-amber-400 group-hover:scale-110 transition-transform duration-300 shrink-0">
+                            <div className="sketch-box w-12 h-12 rounded-2xl bg-amber-500/10 flex items-center justify-center text-amber-600 dark:text-amber-400 group-hover:scale-110 transition-transform duration-300 shrink-0">
                                 <FaFilePdf className="w-6 h-6" />
                             </div>
                             <div>
@@ -174,7 +174,7 @@ export default function ExperienceClient() {
                                 <p className="text-sm text-foreground/60 font-medium">View Professional CV</p>
                             </div>
                          </div>
-                         <div className="w-10 h-10 rounded-full border border-foreground/10 flex items-center justify-center text-foreground/40 group-hover:bg-amber-500 group-hover:border-amber-500 group-hover:text-white transition-all duration-300 transform group-hover:translate-x-1 shrink-0 bg-white/5 backdrop-blur-sm">
+                         <div className="sketch-box w-10 h-10 rounded-full border border-foreground/10 flex items-center justify-center text-foreground/40 group-hover:bg-amber-500 group-hover:border-amber-500 group-hover:text-white transition-all duration-300 transform group-hover:translate-x-1 shrink-0 bg-white/5 backdrop-blur-sm">
                             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                             </svg>
@@ -187,14 +187,14 @@ export default function ExperienceClient() {
             {/* Experience Section */}
             <div className="relative">
                 <div className="flex items-center gap-3 mb-8">
-                   <div className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500/10 text-amber-500">
+                   <div className="sketch-box inline-flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500/10 text-amber-500">
                       <FaBriefcase className="w-4 h-4" />
                    </div>
                    <h2 className="text-xl font-bold text-foreground">Work Experience</h2>
                 </div>
                 
                 {/* Timeline Line */}
-                <div className="absolute left-[139px] top-[60px] bottom-0 w-px bg-foreground/10 hidden md:block" />
+                <div className="absolute left-[139px] top-[60px] bottom-0 sketch-line w-px bg-foreground/10 hidden md:block" />
 
                 <div className="space-y-12">
                   {experience.map((job, idx) => (
@@ -203,7 +203,7 @@ export default function ExperienceClient() {
                         
                         {/* Date Column (Desktop) */}
                         <div className="hidden md:flex flex-col items-end pt-5 relative">
-                          <div className="text-sm font-bold text-foreground/80 pr-6 relative z-10">{job.dates}</div>
+                          <div className="font-hand text-sm font-bold text-foreground/80 pr-6 relative z-10">{job.dates}</div>
                           {/* Dot and Line Connector */}
                           <div className="absolute top-[28px] right-[-5px] w-2.5 h-2.5 rounded-full border-2 border-amber-500 bg-background z-20" />
                           <div className="absolute top-[32px] right-[-32px] w-8 h-px bg-amber-500/30 hidden" /> 
@@ -215,7 +215,7 @@ export default function ExperienceClient() {
                            <div className="md:hidden text-xs font-semibold text-foreground/50 mb-2 pl-1 pb-2 border-l-2 border-amber-500/20 ml-2">{job.dates}</div>
                            
                            {/* Horizontal connector line for Desktop */}
-                           <div className="hidden md:block absolute top-[28px] left-[-32px] w-8 h-px bg-foreground/10" />
+                           <div className="sketch-rule hidden md:block absolute top-[28px] left-[-32px] w-8 h-px bg-foreground/10" />
 
                            <Card variant="glass" align="start" className="group hover:bg-white/40 dark:hover:bg-black/40 transition-colors">
                             <div className="p-6">
@@ -256,7 +256,7 @@ export default function ExperienceClient() {
                                   {job.skills.map((skill, sIdx) => (
                                     <span 
                                       key={sIdx} 
-                                      className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-foreground/5 text-foreground/70 ring-1 ring-foreground/10"
+                                      className="sketch-chip inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-foreground/5 text-foreground/70 ring-1 ring-foreground/10"
                                     >
                                       {skill}
                                     </span>
@@ -275,29 +275,29 @@ export default function ExperienceClient() {
             {/* Education Section */}
             <div className="pb-12 relative">
                  <div className="flex items-center gap-3 mb-8 pt-8">
-                   <div className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-teal-500/10 text-teal-500">
+                   <div className="sketch-box inline-flex h-8 w-8 items-center justify-center rounded-lg bg-teal-500/10 text-teal-500">
                       <FaGraduationCap className="w-4 h-4" />
                    </div>
                    <h2 className="text-xl font-bold text-foreground">Education</h2>
                 </div>
 
                 {/* Timeline Line */}
-                <div className="absolute left-[139px] top-[100px] bottom-0 w-px bg-foreground/10 hidden md:block" />
+                <div className="absolute left-[139px] top-[100px] bottom-0 sketch-line w-px bg-foreground/10 hidden md:block" />
 
                 <div className="space-y-12">
                   {education.map((edu, idx) => (
                     <motion.div variants={item} key={idx}>
                       <div className="md:grid md:grid-cols-[140px_1fr] md:gap-8">
                          <div className="hidden md:flex flex-col items-end pt-5 relative">
-                          <div className="text-sm font-bold text-foreground/80 pr-6 relative z-10">{edu.dates}</div>
+                          <div className="font-hand text-sm font-bold text-foreground/80 pr-6 relative z-10">{edu.dates}</div>
                           <div className="absolute top-[28px] right-[-5px] w-2.5 h-2.5 rounded-full border-2 border-teal-500 bg-background z-20" />
                         </div>
 
                          <div className="relative">
                            <div className="md:hidden text-xs font-semibold text-foreground/50 mb-2 pl-1 pb-2 border-l-2 border-teal-500/20 ml-2">{edu.dates}</div>
-                           <div className="hidden md:block absolute top-[28px] left-[-32px] w-8 h-px bg-foreground/10" />
+                           <div className="sketch-rule hidden md:block absolute top-[28px] left-[-32px] w-8 h-px bg-foreground/10" />
 
-                           <Card variant="glass" align="start" className="group hover:bg-white/40 dark:hover:bg-black/40 transition-colors">
+                           <Card variant="glass" pencil="teal" align="start" className="group hover:bg-white/40 dark:hover:bg-black/40 transition-colors">
                             <div className="p-6">
                               <div className="flex items-start gap-4">
                                 { (edu as any).logoUrl ? (
@@ -331,7 +331,7 @@ export default function ExperienceClient() {
                                   {edu.skills.map((skill, sIdx) => (
                                     <span 
                                       key={sIdx} 
-                                      className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-foreground/5 text-foreground/70 ring-1 ring-foreground/10"
+                                      className="sketch-chip inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-foreground/5 text-foreground/70 ring-1 ring-foreground/10"
                                     >
                                       {skill}
                                     </span>

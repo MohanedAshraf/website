@@ -1,10 +1,12 @@
-import { Metadata } from 'next';
+import { pageMetadata } from '@/lib/site';
 import ExperienceClient from './experience-client';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Experience",
-  description: "My professional journey, work experience, and educational background.",
-};
+  description:
+    "Work experience and education of software engineer Mohaned Metawea, including LXT, TJM Labs, Udacity, Viavi Solutions and Orange Business.",
+  path: "/experience",
+});
 
 export default function ExperiencePage() {
   return <ExperienceClient />;

@@ -27,8 +27,8 @@ export default function ProjectsClient() {
            animate={{ opacity: 1, y: 0 }}
            transition={{ duration: 0.6 }}
         >
-          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-6">
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-teal-500 to-blue-500">
+          <h1 className="sketch-title text-4xl md:text-6xl font-extrabold tracking-tight mb-6">
+            <span className="pencil-mark bg-clip-text text-transparent bg-gradient-to-r from-amber-500 to-teal-500">
               Featured Projects
             </span>
           </h1>
@@ -49,7 +49,7 @@ export default function ProjectsClient() {
                 <Card variant="glass" className="h-full flex flex-col hover:scale-[1.02] transition-transform duration-300 relative overflow-hidden">
                   <div className="p-6 flex flex-col h-full bg-gradient-to-br from-white/5 to-transparent dark:from-white/5">
                     <div className="flex justify-between items-center mb-6">
-                        <div className={`w-14 h-14 rounded-2xl bg-white/10 p-2 flex items-center justify-center shadow-lg overflow-hidden shrink-0`}>
+                        <div className={`sketch-box w-14 h-14 rounded-2xl bg-white/10 p-2 flex items-center justify-center shadow-lg overflow-hidden shrink-0`}>
                           {(project as any).logoUrl ? (
                              <>
                                {/* Light Mode Logo */}
@@ -74,20 +74,20 @@ export default function ProjectsClient() {
                           )}
                         </div>
                         {(project as any).isMvp && (
-                            <span className="px-2 py-1 rounded-md bg-foreground/5 text-foreground/60 text-xs font-medium border border-foreground/5">
+                            <span className="sketch-chip px-2 py-1 rounded-md bg-foreground/5 text-foreground/60 text-xs font-medium border border-foreground/5">
                                 MVP Project
                             </span>
                         )}
                     </div>
                     
-                    <h3 className="text-xl font-bold text-foreground mb-3">{project.title}</h3>
+                    <h2 className="text-xl font-bold text-foreground mb-3">{project.title}</h2>
                     <p className="text-foreground/70 leading-relaxed mb-6 flex-1">
                       {project.description}
                     </p>
 
                     <div className="flex flex-wrap gap-2 mb-8">
                       {project.tags.map((tag, tIdx) => (
-                        <span key={tIdx} className="px-2 py-1 rounded-md bg-foreground/5 text-foreground/60 text-xs font-medium border border-foreground/5">
+                        <span key={tIdx} className="sketch-chip px-2 py-1 rounded-md bg-foreground/5 text-foreground/60 text-xs font-medium border border-foreground/5">
                           {tag}
                         </span>
                       ))}

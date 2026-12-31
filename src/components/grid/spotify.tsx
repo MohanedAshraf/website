@@ -40,7 +40,8 @@ export default function Spotify() {
     >
       <Card 
         variant="glass"
-        className="relative h-full w-full overflow-hidden group bg-gradient-to-br from-[#1DB954]/20 to-transparent"
+        pencil="teal"
+        className="relative h-full w-full overflow-hidden group"
       >
         <AnimatePresence mode="wait">
           {isPlaying ? (
@@ -105,14 +106,19 @@ export default function Spotify() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="absolute inset-0 flex flex-col items-center justify-center p-4"
+              className="absolute inset-0 flex flex-col justify-between p-4 md:p-5"
             >
                <motion.div 
+                 className="w-fit"
                  whileHover={{ scale: 1.1, rotate: 10 }}
                  transition={{ type: "spring", stiffness: 400, damping: 10 }}
                >
-                 <FaSpotify className="text-[#1DB954] text-4xl sm:text-5xl" />
+                 <FaSpotify className="pencil-mark text-[#1DB954] text-2xl md:text-4xl" />
                </motion.div>
+               <div className="leading-tight">
+                 <p className="font-hand text-sm font-bold text-foreground md:text-lg">Quiet right now</p>
+                 <p className="text-xs font-medium text-foreground/70 md:text-sm">{loading ? "Checking Spotify" : "See my Spotify"}</p>
+               </div>
             </motion.div>
           )}
         </AnimatePresence>

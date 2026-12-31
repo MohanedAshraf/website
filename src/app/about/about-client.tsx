@@ -38,8 +38,8 @@ export default function AboutClient() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-6">
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-amber-500 to-teal-500">
+            <h1 className="sketch-title text-4xl md:text-6xl font-extrabold tracking-tight mb-6">
+              <span className="pencil-mark bg-clip-text text-transparent bg-gradient-to-r from-amber-500 to-teal-500">
                 Story & Craft
               </span>
             </h1>
@@ -77,12 +77,12 @@ export default function AboutClient() {
                            Studying <span className="text-foreground">Database Systems Engineering & Rust</span> 🦀
                         </div>
                         <div className="flex items-center gap-3">
-                           <span className="shrink-0 w-2 h-2 rounded-full bg-blue-500" />
+                           <span className="shrink-0 w-2 h-2 rounded-full bg-sky-500" />
                            Reading <span className="text-foreground">Designing Data-Intensive Applications (DDIA)</span> 📖
                         </div>
                         <div className="flex items-center gap-3">
                            <span className="shrink-0 w-2 h-2 rounded-full bg-yellow-500" />
-                           Incoming <span className="text-foreground">Georgia Tech M.S. CS</span> (Spring 2027) 🐝
+                           <span className="text-foreground">Georgia Tech M.S. CS</span> (Spring 2027) 🐝
                         </div>
                       </div>
                     </div>
@@ -94,7 +94,7 @@ export default function AboutClient() {
             {/* Right Column (Sidebar/Details) */}
             <div className="md:col-span-5 flex flex-col gap-8">
               <motion.div variants={item}>
-                <Card variant="glass">
+                <Card variant="glass" pencil="teal">
                   <div className="p-8 w-full h-full flex flex-col items-start">
                     <h3 className="text-lg font-bold mb-6 text-foreground">Interests</h3>
                     <div className="flex flex-wrap gap-2">
@@ -107,7 +107,7 @@ export default function AboutClient() {
                          { name: "Nature", color: "bg-amber-500/10 text-amber-600 dark:text-amber-400" },
                          { name: "Healthy Lifestyle", color: "bg-teal-500/10 text-teal-600 dark:text-teal-400" }
                        ].map((h) => (
-                        <span key={h.name} className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${h.color}`}>
+                        <span key={h.name} className={`sketch-chip px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${h.color}`}>
                           {h.name}
                         </span>
                       ))}
@@ -122,7 +122,7 @@ export default function AboutClient() {
                     <h3 className="text-lg font-bold mb-6 text-foreground text-left">Daily Drivers</h3>
                     <ul className="space-y-3 w-full">
                       <li className="flex items-start gap-4 p-3 -mx-3 rounded-2xl hover:bg-foreground/5 transition-colors">
-                        <div className="mt-1 h-8 w-8 shrink-0 rounded-lg bg-foreground/5 flex items-center justify-center text-foreground/70">
+                        <div className="sketch-box mt-1 h-8 w-8 shrink-0 rounded-lg bg-foreground/5 flex items-center justify-center text-foreground/70">
                           <FaLaptop className="w-3.5 h-3.5" />
                         </div>
                         <div className="flex flex-col text-left">
@@ -131,7 +131,7 @@ export default function AboutClient() {
                         </div>
                       </li>
                       <li className="flex items-start gap-4 p-3 -mx-3 rounded-2xl hover:bg-foreground/5 transition-colors">
-                        <div className="mt-1 h-8 w-8 shrink-0 rounded-lg bg-foreground/5 flex items-center justify-center text-foreground/70">
+                        <div className="sketch-box mt-1 h-8 w-8 shrink-0 rounded-lg bg-foreground/5 flex items-center justify-center text-foreground/70">
                           <FaMobile className="w-3.5 h-3.5" />
                         </div>
                         <div className="flex flex-col text-left">
@@ -140,7 +140,7 @@ export default function AboutClient() {
                         </div>
                       </li>
                       <li className="flex items-start gap-4 p-3 -mx-3 rounded-2xl hover:bg-foreground/5 transition-colors">
-                        <div className="mt-1 h-8 w-8 shrink-0 rounded-lg bg-foreground/5 flex items-center justify-center text-foreground/70">
+                        <div className="sketch-box mt-1 h-8 w-8 shrink-0 rounded-lg bg-foreground/5 flex items-center justify-center text-foreground/70">
                           <FaHeadphones className="w-3.5 h-3.5" />
                         </div>
                         <div className="flex flex-col text-left">

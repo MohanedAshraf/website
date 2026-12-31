@@ -7,10 +7,10 @@ export default function Loader() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Simulate loading time, 2.5 seconds to allow full animation
+    // Just long enough for the logo to appear
     const timer = setTimeout(() => {
       setLoading(false);
-    }, 2500); 
+    }, 1000); 
     return () => clearTimeout(timer);
   }, []);
 
@@ -18,19 +18,19 @@ export default function Loader() {
     <AnimatePresence>
       {loading && (
         <motion.div
-          className="fixed inset-0 z-[9999] flex items-center justify-center bg-sub dark:bg-dark-900"
+          className="fixed inset-0 z-[9999] flex items-center justify-center bg-background dark:bg-dark-900"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.8, ease: "easeInOut" }}
+          transition={{ duration: 0.4, ease: "easeInOut" }}
         >
            {/* Background Haze Effects for Loader */}
-           <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
+           <div className="absolute inset-0 hidden items-center justify-center pointer-events-none overflow-hidden dark:flex">
              <div className="absolute w-[40vw] h-[40vw] bg-amber-500/20 rounded-full blur-[100px] translate-x-[-20%] translate-y-[-10%]" />
              <div className="absolute w-[40vw] h-[40vw] bg-teal-500/20 rounded-full blur-[100px] translate-x-[20%] translate-y-[10%]" />
            </div>
 
           <motion.svg
-            className="w-20 h-20 md:w-32 md:h-32 text-black dark:text-white relative z-10"
+            className="pencil-mark w-20 h-20 md:w-32 md:h-32 text-black dark:text-white relative z-10"
             viewBox="0 0 1077 787"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"

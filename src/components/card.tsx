@@ -7,11 +7,18 @@ interface CardProps {
   style?: React.CSSProperties;
   variant?: "default" | "glass";
   align?: "center" | "start";
+  /** Colour of the pencil shading in the light theme */
+  pencil?: "amber" | "teal";
+}
+
+/** Hand-drawn outline for the light theme; the parent must be positioned */
+export function PencilFrame() {
+  return <span className="pencil-frame" aria-hidden />;
 }
 
 // eslint-disable-next-line react/display-name
 const Card = forwardRef<HTMLDivElement, CardProps>(
-  ({ className, children, style, variant = "default", align = "center" }, ref) => {
+  ({ className, children, style, variant = "default", align = "center", pencil = "amber" }, ref) => {
     const localRef = useRef<HTMLDivElement | null>(null);
     // ... ref setup ...
     const setRef = (node: HTMLDivElement | null) => {
@@ -60,12 +67,14 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
           <span className="liquidGlass-reflection rounded-3xl pointer-events-none" />
           <span className="liquidGlass-shine rounded-3xl pointer-events-none" />
           <span className="liquidGlass-glow" />
+          <span className={clsx("pencil-shade", `pencil-shade-${pencil}`)} aria-hidden />
           <div className={clsx(
             "relative z-10 h-full w-full",
             align === "center" ? "flex items-center justify-center" : ""
           )}>
             {children}
           </div>
+          <PencilFrame />
         </div>
       );
     }
@@ -74,13 +83,14 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
       <div
         ref={setRef}
         className={clsx(
-          "h-full select-none overflow-hidden rounded-3xl dark:bg-dark-900",
+          "relative h-full select-none overflow-hidden rounded-3xl dark:bg-dark-900",
           "shadow-sm transition-shadow duration-500 hover:shadow-lg",
           className
         )}
         style={style}
       >
         {children}
+        <PencilFrame />
       </div>
     );
   }
