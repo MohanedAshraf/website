@@ -272,6 +272,21 @@ function FacePlane({
     };
   }, [color, depth, lines, tone]);
 
+  // Built by hand: newer @react-three/fiber versions copy a `uniforms` prop,
+  // and the values set in useFrame would never reach the shader
+  const material = useMemo(
+    () =>
+      new THREE.ShaderMaterial({
+        uniforms,
+        vertexShader,
+        fragmentShader,
+        depthTest: false,
+        depthWrite: false,
+      }),
+    [uniforms]
+  );
+  useEffect(() => () => material.dispose(), [material]);
+
   useEffect(() => {
     const onMove = (e: PointerEvent) => {
       const card = gl.domElement.getBoundingClientRect();
@@ -330,13 +345,7 @@ function FacePlane({
   return (
     <mesh frustumCulled={false}>
       <planeGeometry args={[1, 1]} />
-      <shaderMaterial
-        uniforms={uniforms}
-        vertexShader={vertexShader}
-        fragmentShader={fragmentShader}
-        depthTest={false}
-        depthWrite={false}
-      />
+      <primitive object={material} attach="material" />
     </mesh>
   );
 }
