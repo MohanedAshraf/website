@@ -1,10 +1,12 @@
-import { Metadata } from 'next';
+import { pageMetadata } from '@/lib/site';
 import ProjectsClient from './projects-client';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Projects",
-  description: "A collection of technical challenges I've solved and products I've built.",
-};
+  description:
+    "Projects built by software engineer Mohaned Metawea, including Rakiz, a gym management platform made with React, Next.js, Node.js, Docker and Redis.",
+  path: "/experience/projects",
+});
 
 export default function ProjectsPage() {
   return <ProjectsClient />;

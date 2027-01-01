@@ -15,8 +15,8 @@ div[mapboxgl-children] {
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 3.9%;
+    --background: 38 47% 97%;
+    --foreground: 220 16% 13%;
     --card: 0 0% 100%;
     --card-foreground: 0 0% 3.9%;
     --popover: 0 0% 100%;
@@ -236,5 +236,358 @@ div[mapboxgl-children] {
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+/* Intro tile: still photo shown before (or instead of) the 3D face.
+   Framing matches framing() in components/grid/face-3d.tsx */
+.face-stage {
+  container-type: size;
+  background: rgb(251 248 244);
+}
+
+.dark .face-stage {
+  background: linear-gradient(to top, rgb(11 22 26), rgb(14 22 38));
+}
+
+.face-poster {
+  position: absolute;
+  top: 0;
+  left: 68%;
+  height: 115%;
+  width: auto;
+  max-width: none;
+  transform: translateX(-50%);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 30%, #000 93%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 30%, #000 93%, transparent);
+}
+
+@container (min-aspect-ratio: 19 / 10) {
+  .face-poster {
+    left: 72%;
+    height: 130%;
+  }
+}
+
+/* Home: light from the photo falling onto the tiles */
+.light-spill {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.light-spill > div {
+  position: absolute;
+  top: 38%;
+  height: 75%;
+  border-radius: 50%;
+  filter: blur(50px);
+  transform: translateX(var(--lean, 0));
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.light-spill-amber {
+  left: 24%;
+  width: 46%;
+  background: radial-gradient(closest-side, hsl(var(--haze-amber) / 0.42), transparent);
+}
+
+.light-spill-teal {
+  left: 58%;
+  width: 44%;
+  background: radial-gradient(closest-side, hsl(var(--haze-teal) / 0.42), transparent);
+}
+
+/* ------------------------------------------------------------------
+   Light theme: everything is drawn in pencil on paper, like the portrait.
+   The dark theme keeps the photo look. Filters: effects/glass-distortion.tsx
+   ------------------------------------------------------------------ */
+:root {
+  --font-sketch: var(--font-hand), cursive;
+  --pencil: 217 18% 24%;
+  --pencil-amber: 30 88% 52%;
+  --pencil-teal: 184 52% 44%;
+}
+
+.dark,
+.dark body {
+  --font-sketch: inherit;
+}
+
+body {
+  --font-sketch: var(--font-hand), cursive;
+}
+
+.pencil-frame,
+.pencil-shade {
+  display: none;
+}
+
+.nav-active {
+  background-image: linear-gradient(90deg, hsl(var(--haze-amber) / 0.2), hsl(var(--haze-teal) / 0.2));
+}
+
+html:not(.dark) {
+  /* Paper, with a little tooth */
+  .background-canvas {
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .24 0 0 0 .22 -.03'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23p)'/%3E%3C/svg%3E"),
+      hsl(var(--background));
+  }
+
+  .haze,
+  .light-spill {
+    display: none;
+  }
+
+  /* Handwriting for headings; running text stays in the normal typeface */
+  main :is(h1, h2, h3, h4):not(.hero-name) {
+    font-family: var(--font-sketch);
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  main h2:not(.hero-name),
+  main h3 {
+    font-size: 1.65rem;
+    line-height: 1.2;
+  }
+
+  .font-hand {
+    font-weight: 400;
+    font-size: 0.95rem;
+    line-height: 1.15;
+    letter-spacing: 0;
+
+    @media (min-width: 799px) {
+      font-size: 1.15rem;
+      line-height: 1.25;
+    }
+  }
+
+  .pencil-mark {
+    filter: url(#pencil);
+  }
+
+  .sketch-title {
+    position: relative;
+    width: fit-content;
+    padding-bottom: 0.18em;
+  }
+
+  .sketch-title::after {
+    content: "";
+    position: absolute;
+    inset: auto -0.1em 0 -0.1em;
+    height: 0.16em;
+    border-top: 3px solid hsl(var(--pencil-amber) / 0.85);
+    border-bottom: 2px solid hsl(var(--pencil-teal) / 0.75);
+    border-radius: 50% 40% 60% 30% / 100%;
+    transform: rotate(-0.6deg);
+    filter: url(#pencil);
+  }
+
+  /* Cards: paper, an outline gone over twice, and coloured shading */
+  .liquidGlass-wrapper {
+    background: hsl(40 60% 98.5% / 0.75) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+    font-weight: inherit;
+  }
+
+  .liquidGlass-effect,
+  .liquidGlass-tint,
+  .liquidGlass-reflection,
+  .liquidGlass-shine,
+  .liquidGlass-glow {
+    display: none;
+  }
+
+  .pencil-frame,
+  .pencil-shade {
+    display: block;
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .pencil-frame {
+    inset: 0;
+    z-index: 20;
+    filter: url(#pencil);
+  }
+
+  .pencil-frame::before,
+  .pencil-frame::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1.8px solid hsl(var(--pencil) / 0.85);
+    border-radius: 22px 18px 24px 17px / 18px 24px 17px 22px;
+  }
+
+  .pencil-frame::after {
+    inset: 7px 5px 4px 7px;
+    border-width: 1px;
+    border-color: hsl(var(--pencil) / 0.5);
+    border-radius: 17px 25px 18px 23px / 24px 17px 23px 18px;
+    transform: rotate(0.25deg);
+  }
+
+  .pencil-shade {
+    --stroke: var(--pencil-amber);
+    inset: 9px;
+    background: repeating-linear-gradient(-38deg, hsl(var(--stroke) / 0.62) 0 1.6px, transparent 1.6px 6.5px);
+    -webkit-mask-image: radial-gradient(85% 95% at 100% 100%, #000, transparent 78%);
+    mask-image: radial-gradient(85% 95% at 100% 100%, #000, transparent 78%);
+    filter: url(#pencil);
+    opacity: 0.6;
+    transition: opacity 0.4s;
+  }
+
+  .pencil-shade-teal {
+    --stroke: var(--pencil-teal);
+  }
+
+  .liquidGlass-wrapper:hover .pencil-shade {
+    opacity: 1;
+  }
+
+  /* Small parts */
+  .sketch-box,
+  .sketch-chip,
+  .sketch-input,
+  .sketch-panel {
+    background-color: hsl(40 60% 98.5%);
+    background-image: none;
+    box-shadow: none;
+    --tw-ring-shadow: 0 0 #0000;
+  }
+
+  .sketch-box,
+  .sketch-chip,
+  .sketch-input {
+    border: 1.5px solid hsl(var(--pencil) / 0.6);
+    border-radius: 13px 9px 15px 8px / 9px 14px 8px 13px;
+  }
+
+  .sketch-chip {
+    font-family: var(--font-sketch);
+    font-size: 1rem;
+    line-height: 1.25;
+    font-weight: 400;
+  }
+
+  .sketch-chip:nth-child(even) {
+    border-radius: 8px 14px 9px 13px / 13px 8px 14px 9px;
+    transform: rotate(-0.8deg);
+  }
+
+  .sketch-box:hover,
+  .sketch-input:focus {
+    border-color: hsl(var(--pencil));
+  }
+
+  .sketch-input:focus {
+    outline: 2px solid hsl(var(--pencil-amber) / 0.7);
+    outline-offset: 2px;
+  }
+
+  .sketch-line {
+    width: 2px;
+    background: hsl(var(--pencil) / 0.45);
+  }
+
+  .sketch-rule {
+    height: 2px;
+    background: hsl(var(--pencil) / 0.4);
+  }
+
+  .sketch-button {
+    background: repeating-linear-gradient(-38deg, hsl(var(--pencil-amber) / 0.5) 0 2px, transparent 2px 5px), hsl(38 90% 86%) !important;
+    color: hsl(var(--foreground));
+    font-family: var(--font-sketch);
+    font-size: 1.2rem;
+    font-weight: 400;
+    border: 2px solid hsl(var(--pencil) / 0.85);
+    border-radius: 16px 11px 18px 10px / 11px 17px 10px 16px;
+    box-shadow: none;
+  }
+
+  /* Navbar */
+  .nav-link {
+    font-family: var(--font-sketch);
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  .nav-active {
+    background: none;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  /* The current page is circled in pencil */
+  .nav-active::before,
+  .nav-active::after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    border: 2px solid hsl(var(--pencil-amber));
+    border-radius: 48% 52% 55% 45% / 58% 46% 54% 42%;
+    transform: rotate(-2.5deg);
+    filter: url(#pencil);
+  }
+
+  .nav-active::after {
+    inset: 3px -3px -1px 2px;
+    border-width: 1.5px;
+    border-color: hsl(var(--pencil-teal));
+    transform: rotate(1.5deg);
+  }
+
+  .nav-link:not(.nav-active)::after {
+    content: "";
+    position: absolute;
+    inset: auto -3px 0 -3px;
+    height: 4px;
+    border-top: 2.5px solid hsl(var(--pencil-amber));
+    border-radius: 50%;
+    filter: url(#pencil);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease-out;
+  }
+
+  .nav-link:not(.nav-active):hover::after {
+    transform: scaleX(1);
+  }
+
+  header svg {
+    filter: url(#pencil-soft);
+  }
+
+  /* Theme switch */
+  .sketch-toggle {
+    background: hsl(40 60% 98.5%);
+    border-color: hsl(var(--pencil) / 0.8);
+    border-radius: 26px 22px 28px 21px / 22px 28px 21px 26px;
+  }
+
+  /* GitHub chart: empty days are small pencil rings */
+  .github-chart svg {
+    filter: url(#pencil-soft);
+  }
+
+  .github-chart rect[data-level="0"] {
+    fill: hsl(var(--pencil) / 0.05);
+    stroke: hsl(var(--pencil) / 0.35);
+  }
+
+  /* Map, redrawn on the same paper */
+  .mapboxgl-canvas {
+    filter: url(#pencil-soft) sepia(0.35) contrast(1.12);
   }
 }

@@ -40,6 +40,17 @@ async function fetchCalendarData(username: string): Promise<ApiResponse> {
   return data as ApiResponse;
 }
 
+// The contributions service sometimes refuses a request, so try a few times
+async function fetchWithRetry(username: string, retries = 3): Promise<ApiResponse> {
+  try {
+    return await fetchCalendarData(username);
+  } catch (error) {
+    if (retries === 0) throw error;
+    await new Promise((resolve) => setTimeout(resolve, 1000 * (4 - retries)));
+    return fetchWithRetry(username, retries - 1);
+  }
+}
+
 export default function Github() {
   const [data, setData] = useState<ApiResponse | null>(null);
   const [loading, setLoading] = useState(false);
@@ -53,7 +64,7 @@ export default function Github() {
   const fetchData = useCallback(() => {
     setLoading(true);
     setError(null);
-    fetchCalendarData("mohanedashraf")
+    fetchWithRetry("mohanedashraf")
       .then(setData)
       .catch(setError)
       .finally(() => setLoading(false));
@@ -133,7 +144,7 @@ export default function Github() {
           className="relative flex h-full flex-col items-center justify-center"
         >
           <p className="text-center w-48 bento-lg:w-64 text-muted-foreground text-sm">
-            This component is down. Please email me!
+            See my work on GitHub
           </p>
         </Card>
       </Link>
@@ -163,6 +174,7 @@ export default function Github() {
         variant="glass"
         className="relative flex h-full flex-col items-center justify-center"
       >
+        <div className="github-chart flex h-full w-full flex-col items-center justify-center gap-2 md:gap-3">
         <ActivityCalendar
         key={`calendar-${hideLabels}-${blockSize}-${daysToShow}`}
         loading={loading}
@@ -178,9 +190,13 @@ export default function Github() {
         blockSize={blockSize}
         blockMargin={2}
         showMonthLabels={!hideLabels}
-        showTotalCount={!hideLabels}
-        showColorLegend={!hideLabels}
+        showTotalCount={false}
+        showColorLegend={false}
         />
+          <p className="font-hand text-xs font-semibold text-foreground/70 md:text-sm">
+            {data.contributions.reduce((sum, day) => sum + day.count, 0)} GitHub contributions in the last year
+          </p>
+        </div>
       </Card>
     </Link>
   );

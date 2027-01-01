@@ -10,7 +10,7 @@ export default function BrandTile() {
     <Card variant="glass" className="relative flex h-full w-full items-center justify-center">
       <motion.svg
         key={theme}
-        className="absolute inset-0 w-full h-full text-black dark:text-white pointer-events-none"
+        className="pencil-mark absolute inset-0 w-full h-full text-black dark:text-white pointer-events-none"
         viewBox="0 0 1077 787"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"

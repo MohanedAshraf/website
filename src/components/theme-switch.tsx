@@ -23,7 +23,7 @@ export default function ThemeSwitch() {
 
   return (
     <button
-      className="cancel-drag flex h-10 w-20 items-center rounded-full border-2 border-gray-300 bg-gray-200 transition duration-300 focus:outline-none lg:h-12 lg:w-24"
+      className="sketch-toggle cancel-drag flex h-10 w-20 items-center rounded-full border-2 border-gray-300 bg-gray-200 transition duration-300 focus:outline-none lg:h-12 lg:w-24"
       aria-label="Toggle theme"
       onClick={handleToggle}
     >

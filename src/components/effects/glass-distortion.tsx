@@ -15,6 +15,18 @@ export default function GlassDistortion() {
         <feComposite in="specLight" operator="arithmetic" k1={0} k2={1} k3={1} k4={0} result="litImage" />
         <feDisplacementMap in="SourceGraphic" in2="softMap" scale={200} xChannelSelector="R" yChannelSelector="G" />
       </filter>
+      {/* Light theme: turns clean shapes into pencil marks (wobbly edge, paper grain) */}
+      <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves={2} seed={4} result="hand" />
+        <feDisplacementMap in="SourceGraphic" in2="hand" scale={6} xChannelSelector="R" yChannelSelector="G" result="drawn" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves={2} seed={9} result="tooth" />
+        <feColorMatrix in="tooth" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 -3.2 0 0 2.5" result="grain" />
+        <feComposite in="drawn" in2="grain" operator="in" />
+      </filter>
+      <filter id="pencil-soft" x="-2%" y="-2%" width="104%" height="104%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves={2} seed={12} result="hand" />
+        <feDisplacementMap in="SourceGraphic" in2="hand" scale={2.5} xChannelSelector="R" yChannelSelector="G" />
+      </filter>
     </svg>
   );
 }

@@ -129,7 +129,7 @@ export default function Location() {
         mapStyle={
           theme === "dark"
             ? "mapbox://styles/mapbox/dark-v11"
-            : "mapbox://styles/mapbox/streets-v12"
+            : "mapbox://styles/mapbox/light-v11"
         }
         ref={mapRef}
         scrollZoom={false}
@@ -152,7 +152,7 @@ export default function Location() {
         minZoom={minZoom}
         style={{ width: "100%", height: "100%" }}
       >
-        {isMapLoaded && theme === "dark" && (
+        {isMapLoaded && (
           <StyleAmberTeal mapRef={mapRef} />
         )}
         {isMapLoaded && (
@@ -203,7 +203,10 @@ function StyleAmberTeal({ mapRef }: { mapRef: React.RefObject<MapRef | null> }) 
         // Water bodies (fills) and waterways (lines) → teal
         if (lower.includes("water")) {
           if (type === "fill") {
-            try { map.setPaintProperty(id, "fill-color", tealHex); } catch {}
+            try {
+              map.setPaintProperty(id, "fill-color", tealHex);
+              map.setPaintProperty(id, "fill-opacity", 0.5);
+            } catch {}
           } else if (type === "line") {
             try { map.setPaintProperty(id, "line-color", tealHex); } catch {}
           }

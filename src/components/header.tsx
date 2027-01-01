@@ -28,11 +28,6 @@ export default function Header() {
     };
   }, [isOpen]);
 
-  const activeStyle = {
-    background:
-      "linear-gradient(90deg, hsl(var(--haze-amber) / 0.20), hsl(var(--haze-teal) / 0.20))",
-  } as const;
-
   const navLinks = [
     { href: "/", label: "Home" },
     { href: "/about", label: "About" },
@@ -53,8 +48,7 @@ export default function Header() {
                 {pathname === link.href ? (
                   <Link
                     href={link.href}
-                    className="relative inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-semibold text-foreground ring-1 ring-foreground/10 hover:ring-foreground/20 bg-background/50 backdrop-blur-md"
-                    style={activeStyle}
+                    className="nav-link nav-active relative inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-semibold text-foreground ring-1 ring-foreground/10 hover:ring-foreground/20 bg-background/50 backdrop-blur-md"
                   >
                     <motion.span
                        animate={{ y: [0, -2, 0] }}
@@ -64,7 +58,7 @@ export default function Header() {
                     </motion.span>
                   </Link>
                 ) : (
-                  <Link href={link.href} className="text-sm md:text-base text-foreground/80 hover:text-foreground transition-colors">
+                  <Link href={link.href} className="nav-link relative text-sm md:text-base text-foreground/80 hover:text-foreground transition-colors">
                     {link.label}
                   </Link>
                 )}
@@ -75,7 +69,7 @@ export default function Header() {
           {/* Mobile Hamburger Button */}
           <button 
             onClick={() => setIsOpen(true)}
-            className="md:hidden w-10 h-10 flex items-center justify-center rounded-full bg-background/50 backdrop-blur-md ring-1 ring-foreground/10 text-foreground"
+            className="sketch-box md:hidden w-10 h-10 flex items-center justify-center rounded-full bg-background/50 backdrop-blur-md ring-1 ring-foreground/10 text-foreground"
             aria-label="Open Menu"
           >
             <FaBars className="w-5 h-5" />
@@ -96,7 +90,7 @@ export default function Header() {
             {/* Close Button */}
             <button 
               onClick={() => setIsOpen(false)}
-              className="absolute top-6 right-6 w-10 h-10 flex items-center justify-center rounded-full bg-foreground/5 text-foreground"
+              className="sketch-box absolute top-6 right-6 w-10 h-10 flex items-center justify-center rounded-full bg-foreground/5 text-foreground"
               aria-label="Close Menu"
             >
               <FaXmark className="w-6 h-6" />
@@ -112,7 +106,7 @@ export default function Header() {
                 >
                   <Link 
                     href={link.href}
-                    className={`text-3xl font-bold tracking-tight ${pathname === link.href ? 'text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-teal-500' : 'text-foreground'}`}
+                    className={`font-hand text-3xl font-bold tracking-tight ${pathname === link.href ? 'text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-teal-500' : 'text-foreground'}`}
                   >
                     {link.label}
                   </Link>
